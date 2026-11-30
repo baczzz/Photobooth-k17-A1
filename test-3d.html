@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>3D Model Orientation Inspector</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+  <style>
+    body { background: #18181b; color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 20px; }
+    h1 { font-size: 20px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: #27272a; border-radius: 12px; padding: 16px; border: 1px solid #3f3f46; text-align: center; }
+    .card h3 { margin: 0 0 10px 0; font-size: 16px; }
+    canvas { background: #09090b; border-radius: 8px; width: 260px; height: 260px; display: block; margin: 0 auto 12px; }
+    .controls { display: flex; flex-direction: column; gap: 6px; font-size: 13px; text-align: left; }
+    .row { display: flex; align-items: center; justify-content: space-between; }
+    .row label { width: 70px; }
+    .row input[type="range"] { flex: 1; margin: 0 8px; }
+    .row span { width: 45px; text-align: right; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>🔍 3D Model Orientation Inspector (Camera at +Z looking at 0,0,0)</h1>
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const models = [
+      { id: 'sunglasses-3d', file: 'assets/models/sunglasses-3d.glb', name: '🕶️ Kính Râm Khronos', defRot: [0, 0, 0] },
+      { id: 'golden-crown-3d', file: 'assets/models/golden-crown-3d.glb', name: '👑 Vương Miện Hoàng Gia', defRot: [0, 0, 0] },
+      { id: 'venice_mask-3d', file: 'assets/models/venice_mask.glb', name: '🎭 Mặt Nạ Venice', defRot: [0, 0, 0] },
+      { id: 'duck-yellow-3d', file: 'assets/models/duck-yellow-3d.glb', name: '🐥 Vịt Vàng Đội Đầu', defRot: [0, -90, 0] }
+    ];
+
+    const dracoLoader = new THREE.DRACOLoader();
+    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+    const loader = new THREE.GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
+
+    const grid = document.getElementById('grid');
+
+    models.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.id = `card-${m.id}`;
+      card.innerHTML = `
+        <h3>${m.name}</h3>
+        <canvas id="c-${m.id}" width="260" height="260"></canvas>
+        <div class="controls">
+          <div class="row">
+            <label>Rot X:</label>
+            <input type="range" id="rx-${m.id}" min="-180" max="180" value="${m.defRot[0]}">
+            <span id="vx-${m.id}">${m.defRot[0]}°</span>
+          </div>
+          <div class="row">
+            <label>Rot Y:</label>
+            <input type="range" id="ry-${m.id}" min="-180" max="180" value="${m.defRot[1]}">
+            <span id="vy-${m.id}">${m.defRot[1]}°</span>
+          </div>
+          <div class="row">
+            <label>Rot Z:</label>
+            <input type="range" id="rz-${m.id}" min="-180" max="180" value="${m.defRot[2]}">
+            <span id="vz-${m.id}">${m.defRot[2]}°</span>
+          </div>
+          <div id="dim-${m.id}" style="color:#a1a1aa; font-size:11px; margin-top:4px;">Đang nạp...</div>
+        </div>
+      `;
+      grid.appendChild(card);
+
+      const canvas = document.getElementById(`c-${m.id}`);
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(260, 260);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.set(0, 0, 3);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+      dirLight.position.set(2, 3, 4);
+      scene.add(dirLight);
+
+      const dirLightBack = new THREE.DirectionalLight(0xffffff, 0.8);
+      dirLightBack.position.set(-2, -2, -3);
+      scene.add(dirLightBack);
+
+      const axesHelper = new THREE.AxesHelper(1.2);
+      scene.add(axesHelper);
+
+      const wrapper = new THREE.Group();
+      scene.add(wrapper);
+
+      loader.load(m.file, gltf => {
+        const rawModel = gltf.scene;
+        const box = new THREE.Box3().setFromObject(rawModel);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+
+        rawModel.position.sub(center);
+        const maxDim = Math.max(size.x, size.y, size.z);
+        if (maxDim > 0) rawModel.scale.divideScalar(maxDim * 0.7);
+
+        wrapper.add(rawModel);
+
+        document.getElementById(`dim-${m.id}`).innerHTML = 
+          `Kích thước: X=${size.x.toFixed(2)}, Y=${size.y.toFixed(2)}, Z=${size.z.toFixed(2)}`;
+
+        function updateRotation() {
+          const rx = parseFloat(document.getElementById(`rx-${m.id}`).value);
+          const ry = parseFloat(document.getElementById(`ry-${m.id}`).value);
+          const rz = parseFloat(document.getElementById(`rz-${m.id}`).value);
+          document.getElementById(`vx-${m.id}`).textContent = `${rx}°`;
+          document.getElementById(`vy-${m.id}`).textContent = `${ry}°`;
+          document.getElementById(`vz-${m.id}`).textContent = `${rz}°`;
+
+          wrapper.rotation.set(
+            THREE.MathUtils.degToRad(rx),
+            THREE.MathUtils.degToRad(ry),
+            THREE.MathUtils.degToRad(rz),
+            'YXZ'
+          );
+          renderer.render(scene, camera);
+        }
+
+        document.getElementById(`rx-${m.id}`).addEventListener('input', updateRotation);
+        document.getElementById(`ry-${m.id}`).addEventListener('input', updateRotation);
+        document.getElementById(`rz-${m.id}`).addEventListener('input', updateRotation);
+
+        updateRotation();
+      }, undefined, err => {
+        document.getElementById(`dim-${m.id}`).innerHTML = `<span style="color:#ef4444">Lỗi: ${err.message}</span>`;
+      });
+    });
+  </script>
+</body>
+</html>

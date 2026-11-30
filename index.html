@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Tiệm Chụp Ảnh Photobooth ✦ 인생네컷 Life 4 Cuts Studio</title>
+  <link rel="stylesheet" href="css/style.css?v=20261130_v7">
+  <!-- Kết nối sớm CDN font & thư viện -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+  <!-- Thanh điều hướng đầu trang (Header Atelier) -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="4" y="2.5" width="16" height="19" rx="2.5"/>
+          <line x1="7" y1="6.5" x2="17" y2="6.5"/>
+          <line x1="7" y1="10.5" x2="17" y2="10.5"/>
+          <line x1="7" y1="14.5" x2="17" y2="14.5"/>
+          <line x1="7" y1="18.2" x2="17" y2="18.2"/>
+        </svg>
+      </div>
+      <div class="brand-badge">인생네컷</div>
+      <div class="brand-divider" aria-hidden="true"></div>
+      <div class="brand-text">
+        <h1 class="brand-title">PHOTOBOOTH ATELIER</h1>
+        <span class="brand-subtitle">Seoul Self-Portrait Studio</span>
+      </div>
+    </div>
+
+    <!-- Thanh tiến trình 2 bước (Desktop Stepper) -->
+    <nav class="header-stepper" aria-label="Tiến trình chụp và trang trí">
+      <button type="button" id="step-pill-booth" class="step-pill active" data-step="booth">
+        <span class="step-num">01</span>
+        <span class="step-label">Buồng chụp</span>
+      </button>
+      <span class="step-connector" aria-hidden="true"></span>
+      <span id="step-pill-decorate" class="step-pill" data-step="decorate">
+        <span class="step-num">02</span>
+        <span class="step-label">Bàn trang trí</span>
+      </span>
+    </nav>
+
+    <!-- Nút tiện ích nhanh -->
+    <div class="header-actions">
+      <button type="button" id="btn-toggle-sound" class="btn-pill btn-util" title="Bật/Tắt âm thanh hiệu ứng">
+        <svg class="btn-svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg class="btn-svg icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <span class="btn-label">Âm thanh Bật</span>
+      </button>
+      <button type="button" id="btn-toggle-mirror" class="btn-pill btn-util active" title="Bật/Tắt chế độ gương soi">
+        <svg class="btn-svg icon-mirror" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16-4-4 4-4"/><path d="m17 8 4 4-4 4"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        <span class="btn-label">Lật gương</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Thân ứng dụng chính -->
+  <main class="app-main">
+    
+    <!-- ==================== MÀN HÌNH 1: BUỒNG CHỤP ẢNH ==================== -->
+    <section id="view-booth" class="view-panel booth-view">
+      <div class="booth-layout">
+        
+        <!-- Khung xem trước camera trực tiếp -->
+        <div class="viewfinder-stage">
+          <div class="stage-header">
+            <!-- Chọn kiểu bố cục dải ảnh -->
+            <div class="mode-selector-group">
+              <span class="selector-label">Kiểu ảnh:</span>
+              <div class="mode-pills">
+                <button type="button" class="mode-btn active" data-mode="4-cut">Dải 4 ảnh (Life4Cuts)</button>
+                <button type="button" class="mode-btn" data-mode="3-cut">Dải 3 ảnh</button>
+                <button type="button" class="mode-btn" data-mode="2x2">Lưới 2x2</button>
+                <button type="button" class="mode-btn" data-mode="1-cut">1 ảnh đơn</button>
+              </div>
+            </div>
+
+            <!-- Hẹn giờ chụp -->
+            <div class="timer-selector-group">
+              <label for="select-timer" class="selector-label">Hẹn giờ:</label>
+              <select id="select-timer" class="app-select">
+                <option value="3" selected>Hẹn giờ 3 giây</option>
+                <option value="5">Hẹn giờ 5 giây</option>
+                <option value="0">Chụp ngay (0s)</option>
+              </select>
+            </div>
+
+            <!-- Nút mở Kho Bộ Lọc AR -->
+            <div class="ar-trigger-group">
+              <button type="button" id="btn-open-ar-drawer" class="btn-ar-trigger" title="Mở kho bộ lọc khuôn mặt AR">
+                <svg class="btn-svg ar-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                <span class="ar-trigger-text">Kho AR</span>
+                <span id="ar-trigger-badge" class="ar-trigger-badge">Tắt</span>
+              </button>
+            </div>
+
+            <!-- Nút mở Bảng Trang Điểm OpenMakeup -->
+            <div class="makeup-trigger-group">
+              <button type="button" id="btn-open-makeup" class="btn-makeup-trigger" title="Mở bộ trang điểm ảo OpenMakeup SDK">
+                <svg class="btn-svg makeup-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                <span class="makeup-trigger-text">Makeup</span>
+                <span id="makeup-trigger-badge" class="makeup-trigger-badge">Tắt</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Khung ngắm xem trước webcam -->
+          <div id="booth-viewfinder" class="viewfinder-box">
+            <!-- Thẻ video WebRTC camera trực tiếp -->
+            <video id="webcam-video" autoplay playsinline muted class="viewfinder-video mirrored"></video>
+
+            <!-- Lớp canvas vẽ hiệu ứng AR bám khuôn mặt -->
+            <canvas id="ar-overlay-canvas" class="ar-overlay-canvas"></canvas>
+
+            <!-- Huy hiệu AR đang bật -->
+            <div id="ar-filter-active-badge" class="ar-active-badge hidden">AR: 🐱 Tai & Râu Mèo</div>
+
+            <!-- Banner quay GIF trực tiếp -->
+            <div id="live-gif-recording-banner" class="live-gif-recording-banner hidden">
+              <span class="rec-dot"></span>
+              <span class="rec-label">ĐANG QUAY GIF TRỰC TIẾP (2.5s)...</span>
+              <span id="gif-rec-timer" class="rec-timer">2.5s</span>
+            </div>
+
+            <!-- Khung lưới canh chỉnh bố cục -->
+            <div class="viewfinder-guides">
+              <div class="guide-corner top-left"></div>
+              <div class="guide-corner top-right"></div>
+              <div class="guide-corner bottom-left"></div>
+              <div class="guide-corner bottom-right"></div>
+              <div class="guide-live-indicator"><span class="live-dot"></span> ĐANG QUAY TRỰC TIẾP</div>
+            </div>
+
+            <!-- Bảng thông báo khi camera chưa sẵn sàng / từ chối quyền -->
+            <div id="camera-fallback-banner" class="camera-fallback-banner hidden">
+              <div class="fallback-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </div>
+              <h3 class="fallback-title">Kết nối Máy ảnh Studio</h3>
+              <p id="camera-error-text" class="fallback-desc">
+                Không thể kết nối máy ảnh. Bạn có thể tải ảnh từ máy tính hoặc nhấn "Dùng ảnh mẫu có sẵn" để trải nghiệm ngay.
+              </p>
+              <div class="fallback-actions">
+                <button type="button" id="btn-sample-photos-fallback" class="btn-pill btn-primary">
+                  <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <span>Dùng ảnh mẫu có sẵn</span>
+                </button>
+                <button type="button" id="btn-upload-fallback" class="btn-pill btn-secondary">
+                  <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Tải ảnh từ máy lên</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Lớp phủ đếm ngược 3-2-1 -->
+            <div id="countdown-overlay" class="countdown-overlay hidden">
+              <div id="countdown-number" class="countdown-number">3</div>
+            </div>
+
+            <!-- Lớp phủ hiệu ứng chớp sáng đèn flash máy ảnh -->
+            <div id="flash-overlay" class="flash-overlay"></div>
+          </div>
+
+          <!-- Thanh công cụ điều khiển chụp phía dưới camera -->
+          <div class="viewfinder-controls">
+            <!-- Chọn camera nếu máy có nhiều camera -->
+            <div class="camera-select-wrapper">
+              <select id="camera-select" class="app-select small" title="Đổi camera" aria-label="Chọn nguồn máy ảnh">
+                <option value="">Camera mặc định</option>
+              </select>
+            </div>
+
+            <!-- Cụm nút chụp chính: Thanh trượt chọn Chế độ Ngày/Đêm -->
+            <div class="primary-capture-actions">
+              <!-- Thanh trượt chọn chế độ: Ngày (1 Ảnh) ☀️ ⟷ Đêm (Chụp liên tiếp) 🌙 (Chuyển chế độ KHÔNG chụp) -->
+              <div class="capture-slider-container" title="Gạt sang ☀️ để chọn Chụp 1 ảnh | Gạt sang 🌙 để chọn Chụp liên tiếp 4 ảnh">
+                <div class="capture-slider-wrapper">
+                  <button type="button" id="btn-capture-slider" class="u447-b" role="switch" aria-checked="false" aria-label="Chuyển chế độ chụp: ☀️ 1 Ảnh / 🌙 Chụp liên tiếp">
+                    <span class="u447-sky"></span>
+                    <span class="u447-ngt"></span>
+                    <svg class="u447-sr" viewBox="0 0 90 58" aria-hidden="true">
+                      <path d="M14 9Q14 14 19 14Q14 14 14 19Q14 14 14 9Z"/>
+                      <path d="M42 6Q42 10 46 10Q42 10 42 14Q42 10 38 10Q42 10 42 6Z"/>
+                      <path d="M28 31Q28 35 32 35Q28 35 28 39Q28 35 24 35Q28 35 28 31Z"/>
+                      <path d="M60 23Q60 26 63 26Q60 26 60 29Q60 26 57 26Q60 26 60 23Z"/>
+                      <circle cx="7" cy="31" r="1.3"/>
+                      <circle cx="50" cy="42" r="1.1"/>
+                      <circle cx="68" cy="10" r="1.3"/>
+                      <circle cx="36" cy="51" r="1"/>
+                      <circle cx="76" cy="38" r="1"/>
+                    </svg>
+                    <span class="u447-halo"><i></i><i></i><i></i></span>
+                    <svg class="u447-cl" viewBox="0 0 136 68" aria-hidden="true">
+                      <g fill="#CFE7FF"><circle cx="34" cy="46" r="18"/><circle cx="58" cy="36" r="20"/><circle cx="86" cy="40" r="18"/><circle cx="110" cy="28" r="21"/><circle cx="132" cy="40" r="18"/></g>
+                      <g fill="#FFFFFF"><circle cx="22" cy="60" r="16"/><circle cx="46" cy="52" r="18"/><circle cx="74" cy="56" r="18"/><circle cx="98" cy="46" r="19"/><circle cx="124" cy="54" r="19"/></g>
+                    </svg>
+                    <span class="u447-th">
+                      <svg viewBox="0 0 62 62" aria-hidden="true">
+                        <circle cx="22" cy="24" r="6.5"/>
+                        <circle cx="40" cy="38" r="8"/>
+                        <circle cx="39" cy="18" r="3.6"/>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+                <div class="capture-slider-labels">
+                  <button type="button" class="slider-label-item active" id="label-mode-single" title="Bấm để chụp 1 ảnh (hoặc nhấp Mặt trời)">
+                    <svg class="mode-mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <span>1 Ảnh</span>
+                  </button>
+                  <button type="button" class="slider-label-item" id="label-mode-seq" title="Bấm để chụp liên tiếp (hoặc nhấp Mặt trăng)">
+                    <svg class="mode-mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <span>Liên tiếp</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nút chụp GIF & tải ảnh phụ trợ -->
+            <div class="aux-capture-actions">
+              <button type="button" id="btn-snap-live-gif" class="btn-pill btn-live-gif" title="Quay và tạo ảnh động GIF trực tiếp 2.5s">
+                <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+                <span>Chụp GIF</span>
+              </button>
+              <input type="file" id="file-upload-input" accept="image/*" multiple class="hidden">
+              <button type="button" id="btn-upload-photos" class="btn-pill btn-secondary btn-studio-upload" title="Tải ảnh từ máy tính / điện thoại">
+                <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Tải ảnh lên</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột bên phải: Khay phim ảnh đã chụp -->
+        <aside class="booth-slots-panel">
+          <div class="slots-panel-header">
+            <div class="slots-title-row">
+              <h2 class="panel-title">Dải phim chụp</h2>
+              <span id="slots-count-pill" class="slots-count-pill">0/4</span>
+            </div>
+            <span class="panel-subtitle">Chạm vào từng ô để chụp lại</span>
+          </div>
+
+          <!-- Dải hiển thị ô ảnh -->
+          <div id="booth-slots-strip" class="booth-slots-strip">
+            <!-- Được render tự động bởi app.js -->
+          </div>
+
+          <!-- Nút chuyển sang bước trang trí -->
+          <div class="slots-panel-footer">
+            <button type="button" id="btn-proceed-decorate" class="btn-pill btn-proceed disabled" disabled>
+              <span id="proceed-btn-label">Trang trí & Lưu ảnh (0/4)</span>
+              <svg class="btn-svg proceed-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 2: BÀN TRANG TRÍ & XUẤT ẢNH ==================== -->
+    <section id="view-decorate" class="view-panel decorate-view hidden">
+      <div class="decorate-layout">
+
+        <!-- Khu vực trung tâm: Xem trước dải ảnh tương tác trực quan (WYSIWYG) -->
+        <div class="strip-preview-stage">
+          <div class="preview-stage-toolbar">
+            <button type="button" id="btn-back-to-booth" class="btn-pill btn-ghost">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>Quay lại buồng chụp</span>
+            </button>
+            <div class="preview-hint">
+              <svg class="hint-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>Nhấn sticker để kéo, xoay hoặc phóng to thu nhỏ</span>
+            </div>
+          </div>
+
+          <!-- Khung dải ảnh photobooth vật lý -->
+          <div class="strip-viewport">
+            <div id="interactive-strip" class="interactive-strip layout-4-cut">
+              
+              <!-- Dòng chữ tiêu đề trên khung -->
+              <div id="strip-header-text" class="strip-header">✦ LIFE 4 CUTS ✦</div>
+
+              <!-- Danh sách ảnh trong dải -->
+              <div id="strip-photos-container" class="strip-photos-container">
+                <!-- Các ô ảnh được chèn tại đây -->
+              </div>
+
+              <!-- Chân khung ảnh & Ngày chụp -->
+              <div class="strip-footer">
+                <div id="strip-footer-title" class="strip-footer-title">KỶ NIỆM ĐẸP NHẤT 📸</div>
+                <div id="strip-footer-date" class="strip-footer-date">♡ 2026.11.22 ♡</div>
+              </div>
+
+              <!-- Lớp dán sticker tương tác kéo thả -->
+              <div id="sticker-overlay-layer" class="sticker-overlay-layer">
+                <!-- Các sticker được dán tại đây -->
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Thanh thao tác nhanh cho sticker đang chọn -->
+          <div id="selected-sticker-toolbar" class="selected-sticker-toolbar hidden">
+            <span class="tool-label">Sticker</span>
+            <button type="button" id="btn-tool-forward" class="btn-pill btn-tiny" title="Đưa lên trên cùng">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+              <span>Lên trên</span>
+            </button>
+            <button type="button" id="btn-tool-backward" class="btn-pill btn-tiny" title="Đưa xuống dưới cùng">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Xuống dưới</span>
+            </button>
+            <button type="button" id="btn-tool-duplicate" class="btn-pill btn-tiny" title="Tạo bản sao sticker">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Nhân bản</span>
+            </button>
+            <button type="button" id="btn-tool-delete" class="btn-pill btn-tiny btn-danger" title="Xóa sticker">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span>Xóa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột công cụ trang trí bên phải -->
+        <aside class="decorate-sidebar">
+          
+          <!-- Các Tab trang trí (Icon SVG + nhãn sắc nét) -->
+          <div class="sidebar-tabs">
+            <button type="button" class="sidebar-tab-btn active" data-pane="tab-pane-frame">
+              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+              <span>Khung ảnh</span>
+            </button>
+            <button type="button" class="sidebar-tab-btn" data-pane="tab-pane-filters">
+              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8h8"/><path d="M12 14h8"/></svg>
+              <span>Bộ lọc</span>
+            </button>
+            <button type="button" class="sidebar-tab-btn" data-pane="tab-pane-stickers">
+              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+              <span>Sticker</span>
+            </button>
+            <button type="button" class="sidebar-tab-btn" data-pane="tab-pane-export">
+              <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Xuất file</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: KHUNG ẢNH, VIỀN & CHỮ GHI CHÚ -->
+          <div id="tab-pane-frame" class="tab-pane active">
+            <div class="pane-section">
+              <h3 class="section-title">Màu sắc khung ảnh</h3>
+              <div id="frame-presets-grid" class="frame-presets-grid">
+                <!-- Các mẫu màu khung render từ js -->
+              </div>
+              <div class="custom-color-row">
+                <label for="input-custom-frame-color">Màu tự chọn:</label>
+                <input type="color" id="input-custom-frame-color" value="#FFFFFF" class="color-picker-input">
+              </div>
+            </div>
+
+            <div class="pane-section">
+              <h3 class="section-title">Khoảng cách & Bo góc</h3>
+              
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-frame-padding">Độ dày viền khung</label>
+                  <span id="val-frame-padding">32px</span>
+                </div>
+                <input type="range" id="slider-frame-padding" min="16" max="64" value="32" class="app-slider">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-frame-gap">Khoảng cách giữa các ảnh</label>
+                  <span id="val-frame-gap">20px</span>
+                </div>
+                <input type="range" id="slider-frame-gap" min="8" max="40" value="20" class="app-slider">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-photo-radius">Bo tròn góc ảnh</label>
+                  <span id="val-photo-radius">12px</span>
+                </div>
+                <input type="range" id="slider-photo-radius" min="0" max="32" value="12" class="app-slider">
+              </div>
+            </div>
+
+            <div class="pane-section">
+              <h3 class="section-title">Chữ ghi chú & Ngày tháng</h3>
+              
+              <div class="form-group">
+                <label for="input-header-text">Dòng chữ trên cùng</label>
+                <input type="text" id="input-header-text" value="✦ LIFE 4 CUTS ✦" class="app-input">
+              </div>
+
+              <div class="form-group">
+                <label for="input-footer-text">Lời nhắn kỷ niệm dưới cùng</label>
+                <input type="text" id="input-footer-text" value="KỶ NIỆM ĐẸP NHẤT 📸" class="app-input">
+              </div>
+
+              <div class="form-group">
+                <div class="toggle-row">
+                  <label for="toggle-show-date">Hiện ngày chụp</label>
+                  <input type="checkbox" id="toggle-show-date" checked class="app-checkbox">
+                </div>
+                <input type="text" id="input-date-stamp" value="" aria-label="Ngày chụp trên dải ảnh" class="app-input">
+              </div>
+
+              <div class="form-group">
+                <label for="select-font-family">Kiểu phông chữ</label>
+                <select id="select-font-family" class="app-select">
+                  <option value="sans" selected>Hiện đại (Pretendard / Sans)</option>
+                  <option value="serif">Cổ điển trang nhã (Playfair Serif)</option>
+                  <option value="cursive">Viết tay dễ thương (Caveat Script)</option>
+                  <option value="mono">Công nghệ Y2K (Monospace)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="input-text-color">Màu chữ</label>
+                <input type="color" id="input-text-color" value="#1E293B" class="color-picker-input">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: BỘ LỌC MÀU & CHỈNH SÁNG -->
+          <div id="tab-pane-filters" class="tab-pane">
+            <div class="pane-section">
+              <h3 class="section-title">Tông màu Hàn Quốc</h3>
+              <div id="filter-presets-grid" class="filter-presets-grid">
+                <!-- Danh sách 10 bộ lọc màu -->
+              </div>
+            </div>
+
+            <div class="pane-section">
+              <div class="section-header-flex">
+                <h3 class="section-title">Tinh chỉnh chi tiết</h3>
+                <button type="button" id="btn-reset-adjustments" class="btn-link">Đặt lại</button>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-brightness">Độ sáng (Brightness)</label>
+                  <span id="val-brightness">100%</span>
+                </div>
+                <input type="range" id="slider-brightness" min="50" max="150" value="100" class="app-slider">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-contrast">Độ tương phản (Contrast)</label>
+                  <span id="val-contrast">100%</span>
+                </div>
+                <input type="range" id="slider-contrast" min="50" max="150" value="100" class="app-slider">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-saturation">Độ tươi màu (Saturation)</label>
+                  <span id="val-saturation">100%</span>
+                </div>
+                <input type="range" id="slider-saturation" min="0" max="200" value="100" class="app-slider">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-warmth">Độ ấm / Tông màu (Warmth)</label>
+                  <span id="val-warmth">0</span>
+                </div>
+                <input type="range" id="slider-warmth" min="-50" max="50" value="0" class="app-slider">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-grain">Hạt phim (Film Grain)</label>
+                  <span id="val-grain">0%</span>
+                </div>
+                <input type="range" id="slider-grain" min="0" max="100" value="0" class="app-slider">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-info">
+                  <label for="slider-bloom">Hiệu ứng mơ màng (Soft Bloom)</label>
+                  <span id="val-bloom">0%</span>
+                </div>
+                <input type="range" id="slider-bloom" min="0" max="100" value="0" class="app-slider">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: STICKERS & ICON DỄ THƯƠNG -->
+          <div id="tab-pane-stickers" class="tab-pane">
+            <div class="pane-section">
+              <div class="section-header-flex">
+                <h3 class="section-title">Kho Sticker & Emoji</h3>
+                <button type="button" id="btn-clear-stickers" class="btn-link danger">Xóa hết</button>
+              </div>
+
+              <!-- Phân loại sticker -->
+              <div class="sticker-categories">
+                <button type="button" class="sticker-cat-btn active" data-category="all">Tất cả</button>
+                <button type="button" class="sticker-cat-btn" data-category="kawaii">Dễ thương</button>
+                <button type="button" class="sticker-cat-btn" data-category="retro">Y2K Retro</button>
+                <button type="button" class="sticker-cat-btn" data-category="stamp">Tem chữ</button>
+                <button type="button" class="sticker-cat-btn" data-category="emoji">Emoji</button>
+              </div>
+
+              <!-- Lưới sticker -->
+              <div id="sticker-catalog-grid" class="sticker-catalog-grid">
+                <!-- Stickers render từ js -->
+              </div>
+
+              <!-- Tải sticker PNG riêng của người dùng -->
+              <div class="custom-sticker-upload">
+                <input type="file" id="input-custom-sticker" accept="image/*" class="hidden">
+                <button type="button" id="btn-upload-sticker" class="btn-pill btn-secondary full-width">
+                  ➕ Tải lên sticker của bạn (PNG)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: XUẤT ẢNH & LƯU VỀ MÁY -->
+          <div id="tab-pane-export" class="tab-pane">
+            <div class="pane-section">
+              <h3 class="section-title">Lưu & Chia sẻ Dải Ảnh</h3>
+              <p class="export-desc">
+                Dải ảnh của bạn được kết xuất ở độ phân giải siêu nét (300+ DPI), giữ nguyên vẹn các bộ lọc màu, hạt phim, chữ ghi chú và toàn bộ sticker đã trang trí.
+              </p>
+
+              <div class="export-actions-list">
+                <button type="button" id="btn-download-png" class="btn-pill btn-primary full-width export-cta">
+                  <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Tải ảnh về máy (PNG Nét Cao)</span>
+                </button>
+
+                <button type="button" id="btn-download-gif" class="btn-pill btn-secondary full-width export-cta-gif">
+                  <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+                  <span>Tải ảnh động GIF (Life4Cuts Motion)</span>
+                </button>
+
+                <div id="gif-progress-container" class="gif-progress-container hidden">
+                  <div class="progress-bar-track">
+                    <div id="gif-progress-bar" class="progress-bar-fill"></div>
+                  </div>
+                  <span id="gif-progress-text" class="progress-text">Đang tạo ảnh động GIF (0%)...</span>
+                </div>
+
+                <button type="button" id="btn-copy-clipboard" class="btn-pill btn-secondary full-width">
+                  <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Sao chép ảnh vào bộ nhớ tạm</span>
+                </button>
+
+                <button type="button" id="btn-print" class="btn-pill btn-ghost full-width">
+                  <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span>In dải ảnh ra giấy</span>
+                </button>
+              </div>
+
+              <div class="export-specs-card">
+                <div class="spec-item">
+                  <span class="spec-label">Định dạng ảnh:</span>
+                  <span class="spec-val">PNG sắc nét không vỡ hạt</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Kích thước in chuẩn:</span>
+                  <span class="spec-val">Dải 2x6 inch / Khổ 4x6 inch</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Độ phân giải:</span>
+                  <span class="spec-val">Lên tới 3600px High-DPI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Canvas ẩn để kết xuất ảnh dải độ phân giải cao -->
+  <canvas id="export-composite-canvas" class="hidden"></canvas>
+
+  <!-- Modal / Ngăn kéo Kho Bộ Lọc AR -->
+  <div id="ar-drawer-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ar-modal-title">
+    <div class="modal-card ar-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="ar-modal-title" class="modal-title">Kho Bộ Lọc Thực Tế Ảo AR</h3>
+          <p class="modal-subtitle">Tự động nhận diện khuôn mặt và gắn phụ kiện theo mốc 3D</p>
+        </div>
+        <button type="button" id="btn-close-ar-drawer" class="btn-modal-close" title="Đóng" aria-label="Đóng kho bộ lọc AR">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body ar-modal-body">
+        <div class="ar-cards-grid">
+          <button type="button" class="ar-card-btn active" data-ar="none">
+            <span class="ar-card-icon">🚫</span>
+            <span class="ar-card-name">Tắt AR</span>
+            <span class="ar-card-desc">Camera gốc</span>
+          </button>
+
+          <!-- Các mô hình 3D AR không gian thực thụ (Three.js 6-DoF WebAR) -->
+          <button type="button" class="ar-card-btn ar-card-3d" data-ar="sunglasses-3d">
+            <span class="ar-badge-3d">3D GLTF</span>
+            <span class="ar-card-icon">🕶️</span>
+            <span class="ar-card-name">Kính Râm 3D</span>
+            <span class="ar-card-desc">Gọng sâu & phản chiếu</span>
+          </button>
+
+          <button type="button" class="ar-card-btn ar-card-3d" data-ar="golden-crown-3d">
+            <span class="ar-badge-3d">3D GLTF</span>
+            <span class="ar-card-icon">👑</span>
+            <span class="ar-card-name">Vương Miện Hoàng Gia 3D</span>
+            <span class="ar-card-desc">Ánh kim vàng PBR</span>
+          </button>
+
+          <button type="button" class="ar-card-btn ar-card-3d" data-ar="venice_mask-3d">
+            <span class="ar-badge-3d">3D GLTF</span>
+            <span class="ar-card-icon">🎭</span>
+            <span class="ar-card-name">Mặt Nạ Venice 3D</span>
+            <span class="ar-card-desc">Dạ hội lông vũ Three.js</span>
+          </button>
+
+          <button type="button" class="ar-card-btn ar-card-3d" data-ar="duck-yellow-3d">
+            <span class="ar-badge-3d">3D GLTF</span>
+            <span class="ar-card-icon">🐥</span>
+            <span class="ar-card-name">Vịt Vàng Đội Đầu 3D</span>
+            <span class="ar-card-desc">Chú vịt vàng siêu cute</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="pixel-sunglasses">
+            <span class="ar-card-icon">🕶️</span>
+            <span class="ar-card-name">Kính Pixel 8-bit</span>
+            <span class="ar-card-desc">Deal With It kinh điển</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="dog-filter">
+            <span class="ar-card-icon">🐶</span>
+            <span class="ar-card-name">Chú Cún Tinh Nghịch</span>
+            <span class="ar-card-desc">Khớp tai, mũi & lưỡi</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="cat-ears">
+            <span class="ar-card-icon">🐱</span>
+            <span class="ar-card-name">Tai Mèo Dễ Thương</span>
+            <span class="ar-card-desc">Bờm tai mèo cute</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="devil-horns">
+            <span class="ar-card-icon">😈</span>
+            <span class="ar-card-name">Sừng Ác Quỷ</span>
+            <span class="ar-card-desc">Sừng neon oai phong</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="angel-halo">
+            <span class="ar-card-icon">✨</span>
+            <span class="ar-card-name">Hào Quang Thiên Thần</span>
+            <span class="ar-card-desc">Vòng sáng thiên thần</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="flower-crown">
+            <span class="ar-card-icon">👑</span>
+            <span class="ar-card-name">Vương Miện Hoa</span>
+            <span class="ar-card-desc">Hoa tươi rực rỡ</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="coquette-bow">
+            <span class="ar-card-icon">🎀</span>
+            <span class="ar-card-name">Nơ Hồng Coquette</span>
+            <span class="ar-card-desc">Ruy băng satin ngọt ngào</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="cowboy-hat">
+            <span class="ar-card-icon">🤠</span>
+            <span class="ar-card-name">Mũ Cao Bồi</span>
+            <span class="ar-card-desc">Phong cách Viễn Tây</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="heart-glasses">
+            <span class="ar-card-icon">💖</span>
+            <span class="ar-card-name">Kính Trái Tim Y2K</span>
+            <span class="ar-card-desc">Ruby hồng lấp lánh</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="cyber-visor">
+            <span class="ar-card-icon">👽</span>
+            <span class="ar-card-name">Kính Visor Cyberpunk</span>
+            <span class="ar-card-desc">Neon tương lai 2077</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="party-clown">
+            <span class="ar-card-icon">🤡</span>
+            <span class="ar-card-name">Chú Hề Vui Vẻ</span>
+            <span class="ar-card-desc">Mũ tiệc + Mũi đỏ 3D</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="mustache">
+            <span class="ar-card-icon">🥸</span>
+            <span class="ar-card-name">Ria Mép Quý Tộc</span>
+            <span class="ar-card-desc">Gentleman cổ điển</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="banuba-butterflies">
+            <span class="ar-card-icon">🦋</span>
+            <span class="ar-card-name">Bướm Dạ Quang</span>
+            <span class="ar-card-desc">Banuba signature</span>
+          </button>
+
+          <button type="button" class="ar-card-btn" data-ar="banana-hat">
+            <span class="ar-card-icon">🍌</span>
+            <span class="ar-card-name">Mũ Chuối Vàng</span>
+            <span class="ar-card-desc">Meme ngộ nghĩnh</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bảng Trang Điểm Ảo OpenMakeup SDK -->
+  <div id="makeup-palette-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="makeup-modal-title">
+    <div class="modal-card makeup-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="makeup-modal-title" class="modal-title">Trang Điểm Ảo OpenMakeup SDK</h3>
+          <p class="modal-subtitle">Trang điểm thông minh bám theo 468 mốc khuôn mặt thời gian thực</p>
+        </div>
+        <button type="button" id="btn-close-makeup" class="btn-modal-close" title="Đóng" aria-label="Đóng bảng trang điểm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body makeup-modal-body">
+        <!-- Phong cách Makeup nhanh (Presets) -->
+        <div class="makeup-section">
+          <label class="makeup-section-label">Phong cách trang điểm nhanh:</label>
+          <div class="makeup-preset-pills">
+            <button type="button" class="makeup-preset-btn" data-preset="k-beauty">🌸 K-Beauty Tự Nhiên</button>
+            <button type="button" class="makeup-preset-btn" data-preset="ruby">💋 Ruby Quyến Rũ</button>
+            <button type="button" class="makeup-preset-btn" data-preset="peach">🍑 Cam Đào Năng Động</button>
+            <button type="button" class="makeup-preset-btn" data-preset="none">🚫 Xóa Trang Điểm</button>
+          </div>
+        </div>
+
+        <!-- 1. Son Môi (Virtual Lipstick) -->
+        <div class="makeup-section">
+          <div class="makeup-section-header">
+            <div class="makeup-section-title">
+              <span class="makeup-icon">💄</span>
+              <span>Son môi ảo (Lipstick)</span>
+            </div>
+            <label class="switch-control">
+              <input type="checkbox" id="toggle-makeup-lipstick">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div id="makeup-group-lipstick" class="makeup-controls-group">
+            <div class="makeup-row">
+              <span class="control-label">Màu son:</span>
+              <div class="color-swatches-row">
+                <button type="button" class="makeup-color-swatch active" data-type="lipstick" data-color="#DC2626" style="background:#DC2626;" title="Đỏ Ruby"></button>
+                <button type="button" class="makeup-color-swatch" data-type="lipstick" data-color="#F97316" style="background:#F97316;" title="Cam Đào"></button>
+                <button type="button" class="makeup-color-swatch" data-type="lipstick" data-color="#EC4899" style="background:#EC4899;" title="Hồng Dâu"></button>
+                <button type="button" class="makeup-color-swatch" data-type="lipstick" data-color="#D97706" style="background:#D97706;" title="Nude Trầm"></button>
+                <button type="button" class="makeup-color-swatch" data-type="lipstick" data-color="#F43F5E" style="background:#F43F5E;" title="San Hô"></button>
+                <button type="button" class="makeup-color-swatch" data-type="lipstick" data-color="#9333EA" style="background:#9333EA;" title="Mận Rượu"></button>
+              </div>
+            </div>
+            <div class="makeup-row">
+              <span class="control-label">Chất son:</span>
+              <div class="finish-pills">
+                <button type="button" id="btn-finish-glossy" class="finish-btn active" data-finish="glossy">✨ Son bóng (Glossy)</button>
+                <button type="button" id="btn-finish-matte" class="finish-btn" data-finish="matte">💄 Son lì (Matte)</button>
+              </div>
+            </div>
+            <div class="makeup-row slider-row">
+              <span class="control-label">Độ đậm son:</span>
+              <input type="range" id="slider-lipstick-opacity" min="10" max="100" value="65" class="app-slider">
+              <span id="val-lipstick-opacity" class="slider-val">65%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Phấn Má Hồng (Blush) -->
+        <div class="makeup-section">
+          <div class="makeup-section-header">
+            <div class="makeup-section-title">
+              <span class="makeup-icon">🌸</span>
+              <span>Phấn má hồng (Blush)</span>
+            </div>
+            <label class="switch-control">
+              <input type="checkbox" id="toggle-makeup-blush">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div id="makeup-group-blush" class="makeup-controls-group">
+            <div class="makeup-row">
+              <span class="control-label">Màu phấn:</span>
+              <div class="color-swatches-row">
+                <button type="button" class="makeup-color-swatch active" data-type="blush" data-color="#FB7185" style="background:#FB7185;" title="Hồng Đào"></button>
+                <button type="button" class="makeup-color-swatch" data-type="blush" data-color="#FB923C" style="background:#FB923C;" title="Cam San Hô"></button>
+                <button type="button" class="makeup-color-swatch" data-type="blush" data-color="#F472B6" style="background:#F472B6;" title="Hồng Baby"></button>
+                <button type="button" class="makeup-color-swatch" data-type="blush" data-color="#E879F9" style="background:#E879F9;" title="Tím Lilac"></button>
+              </div>
+            </div>
+            <div class="makeup-row slider-row">
+              <span class="control-label">Độ phớt má:</span>
+              <input type="range" id="slider-blush-opacity" min="10" max="100" value="40" class="app-slider">
+              <span id="val-blush-opacity" class="slider-val">40%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Kem Nền Mịn Da & Tone-up (Foundation) -->
+        <div class="makeup-section">
+          <div class="makeup-section-header">
+            <div class="makeup-section-title">
+              <span class="makeup-icon">✨</span>
+              <span>Kem nền mịn da & Tone-up</span>
+            </div>
+            <label class="switch-control">
+              <input type="checkbox" id="toggle-makeup-foundation">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div id="makeup-group-foundation" class="makeup-controls-group">
+            <div class="makeup-row slider-row">
+              <span class="control-label">Độ sáng & mịn:</span>
+              <input type="range" id="slider-foundation-opacity" min="10" max="100" value="35" class="app-slider">
+              <span id="val-foundation-opacity" class="slider-val">35%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Kẻ Mắt (Eyeliner) -->
+        <div class="makeup-section">
+          <div class="makeup-section-header">
+            <div class="makeup-section-title">
+              <span class="makeup-icon">👁️</span>
+              <span>Kẻ viền mí mắt (Eyeliner)</span>
+            </div>
+            <label class="switch-control">
+              <input type="checkbox" id="toggle-makeup-eyeliner">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div id="makeup-group-eyeliner" class="makeup-controls-group">
+            <div class="makeup-row">
+              <span class="control-label">Màu kẻ:</span>
+              <div class="color-swatches-row">
+                <button type="button" class="makeup-color-swatch active" data-type="eyeliner" data-color="#18181B" style="background:#18181B;" title="Đen Tuyền"></button>
+                <button type="button" class="makeup-color-swatch" data-type="eyeliner" data-color="#78350F" style="background:#78350F;" title="Nâu Tự Nhiên"></button>
+              </div>
+            </div>
+            <div class="makeup-row slider-row">
+              <span class="control-label">Độ đậm nét:</span>
+              <input type="range" id="slider-eyeliner-opacity" min="10" max="100" value="70" class="app-slider">
+              <span id="val-eyeliner-opacity" class="slider-val">70%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer makeup-modal-footer">
+        <button type="button" id="btn-reset-makeup" class="btn-pill btn-secondary">
+          🔄 Đặt lại mặc định
+        </button>
+        <button type="button" id="btn-apply-makeup" class="btn-pill btn-primary">
+          ✨ Áp dụng & Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal xem trước và lưu ảnh GIF trực tiếp -->
+  <div id="modal-gif-preview" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gif-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="gif-modal-title" class="modal-title">Xem Trước Ảnh Động GIF</h3>
+        <button type="button" id="btn-close-gif-modal" class="btn-modal-close" title="Đóng" aria-label="Đóng xem trước GIF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="gif-preview-container">
+          <img id="modal-gif-img" src="" alt="GIF Preview" class="modal-gif-img" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-modal-download-gif" class="btn-pill btn-primary">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Tải GIF về máy</span>
+        </button>
+        <button type="button" id="btn-modal-insert-slot" class="btn-pill btn-secondary">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Dán vào ô phim</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo nổi Toast -->
+  <div id="toast-notification" class="toast-notification hidden" role="status" aria-live="polite">Thông báo</div>
+
+  <!-- Các tệp mã nguồn JavaScript (defer tải song song không chặn vẽ giao diện đầu) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js" crossorigin="anonymous"></script>
+  <script defer src="js/open-makeup.js?v=20261130_opt1"></script>
+  <script defer src="js/audio.js?v=20261130_opt1"></script>
+  <script defer src="js/ar-filters.js?v=20261130_opt1"></script>
+  <script defer src="js/filters.js?v=20261130_opt1"></script>
+  <script defer src="js/stickers.js?v=20261130_opt1"></script>
+  <script defer src="js/renderer.js?v=20261130_opt1"></script>
+  <script defer src="js/camera.js?v=20261130_opt1"></script>
+  <script defer src="js/app.js?v=20261130_v5"></script>
+</body>
+</html>
